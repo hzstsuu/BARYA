@@ -2,6 +2,13 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Barya</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Barya">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0a84ff">
 <style>
 :root{color-scheme:light;--bg:#f2f2f7;--c:#fff;--t:#000;--s:#8e8e93;--l:#e5e5ea;--a:#007aff;--g:#34c759;--r:#ff3b30;--f:#f2f2f7}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--c:#1c1c1e;--t:#fff;--s:#98989f;--l:#38383a;--a:#0a84ff;--g:#30d158;--r:#ff453a;--f:#2c2c2e}}
@@ -69,6 +76,7 @@ h1,.hero b,.amtin{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",sa
 <script>setTimeout(function(){var s=document.getElementById('sp');if(s)s.classList.add('out')},6000)</script>
 <div id="v"></div><div class="tb"><div id="tb"></div></div><div id="sh"></div><div class="tg" id="tg"></div>
 <script>
+const T0=performance.now();
 const $=s=>document.querySelector(s),P='\u20B1',CI={Food:'🍜',Transport:'🚌',School:'📎',Needs:'🧺',Wants:'🎧',Other:'🧾','Debt payment':'🤝',Savings:'🐷'},CATS=['Food','Transport','School','Needs','Wants','Other'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
 const fa=n=>P+Math.abs(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}),fmt=n=>(n<-0.004?'\u2212':'')+fa(n);
@@ -236,4 +244,5 @@ async function seed(){S={accounts:[],tx:[],budgets:[],debts:[],set:{id:'settings
  if(!S.set||!S.accounts.length)await seed();theme();if(S.set.pin)lock();
  const td=today();if(S.set.last!==td){S.set.last=td;if(S.set.days.includes(dow(td))&&S.set.def>0&&!(S.set.plan&&S.set.plan.on)&&!S.budgets.some(x=>x.id===td))save('budgets',{id:td,amount:S.set.def});save('meta',S.set)}
  render();setTimeout(()=>{const s=$('#sp');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),500)},Math.max(0,1300-performance.now()))})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
