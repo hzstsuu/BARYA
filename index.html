@@ -36,10 +36,9 @@ h2 button{color:var(--a);text-transform:none;font-size:15px}
 .sg{display:flex;background:var(--f);border-radius:9px;padding:2px;margin-bottom:14px}.sg button{flex:1;padding:7px 4px;border-radius:7px;font-size:14px;font-weight:500}.sg button.on{background:var(--c);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .wk{display:flex;gap:5px;margin-bottom:12px}.wk button{flex:1;background:var(--c);border-radius:12px;padding:8px 0;text-align:center;font-size:11px;color:var(--s)}.wk button b{display:block;font-size:18px;color:var(--t);margin-top:2px}.wk .on{background:var(--a);color:#fff}.wk .on b{color:#fff}.wk .t b{color:var(--a)}
 .btn{display:block;width:100%;background:var(--a);color:#fff;border-radius:12px;padding:13px;font-weight:600;text-align:center}.btn.o{background:var(--f);color:var(--a)}.btn.d{background:var(--f);color:var(--r)}.gap{height:10px}
-#sh{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom))}#sh.open{display:flex}
+#sh{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 44px) 22px calc(env(safe-area-inset-bottom) + 44px)}#sh.open{display:flex}
 .bk{position:absolute;inset:0;background:rgba(0,0,0,.4);animation:fi .2s}
 .sc{position:relative;width:100%;max-width:440px;max-height:100%;background:var(--bg);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;animation:up .4s cubic-bezier(.2,1.25,.3,1);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.sc.fx{height:min(640px,100%)}
 .sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}.sh button{color:var(--a);font-size:16px;min-width:64px}.sh button.pri{font-weight:600;text-align:right}.sh b{font-size:16px}
 .sb{padding:4px 16px 18px;overflow-y:auto;flex:1;min-height:0}
 .amtin{width:100%;border:0;background:none;text-align:center;font-size:44px;font-weight:700;letter-spacing:-1px;padding:6px 0 14px;outline:0}
@@ -68,6 +67,8 @@ h1,.hero b,.amtin{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",sa
 .sl .lg{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:52px;box-shadow:0 14px 34px rgba(0,0,0,.2);animation:pop .7s cubic-bezier(.2,1.4,.3,1) both}
 .sl b{display:block;font:700 40px ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",sans-serif;letter-spacing:-1px;animation:rise .6s .25s both}
 .sl small{display:block;margin-top:6px;font-size:15px;opacity:.8;animation:rise .6s .4s both}
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .fl input,.fl select,.fl textarea{font-size:16px}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
@@ -229,12 +230,12 @@ function debtSheet(id){const d=S.debts.find(x=>x.id===id),r=rem(d);
 function backup(){const j=JSON.stringify({accounts:S.accounts,tx:S.tx,budgets:S.budgets,debts:S.debts,set:S.set});
  sheet('Backup',`<div class="fl"><textarea id="bk">${esc(j)}</textarea></div>`,async()=>{try{const o=JSON.parse(v('bk'));if(!Array.isArray(o.accounts)||!Array.isArray(o.tx))throw 0;await DB.clear();S={accounts:o.accounts,tx:o.tx,budgets:o.budgets||[],debts:o.debts||[],set:o.set};S.accounts.forEach(x=>DB.put('accounts',x));S.tx.forEach(x=>DB.put('tx',x));S.budgets.forEach(x=>DB.put('budgets',x));S.debts.forEach(x=>DB.put('debts',x));DB.put('meta',S.set);theme();close();render();toast('Restored')}catch(e){toast('That backup is not valid')}},'Restore')}
 function schAsk(){$('#sh').innerHTML=`<div class="bk"></div><div class="sc" style="padding:24px 18px 18px;text-align:center"><b style="font-size:20px">Are you a scholar?</b><div class="gap"></div><button class="btn" id="sy">Yes</button><div class="gap"></div><button class="btn o" id="sn">No</button></div>`;$('#sh').classList.add('open');
-$('#sy').onclick=()=>{const on=()=>{S.set.scholar=true;save('meta',S.set);tab='scholar';render();scrollTo(0,0)};close();if(S.set.pin){tab=pt;render();verify(on)}else on()};
+$('#sy').onclick=()=>{const on=()=>{S.set.scholar=true;save('meta',S.set);tab='scholar';render();document.body.scrollTop=0};close();if(S.set.pin){tab=pt;render();verify(on)}else on()};
  $('#sn').onclick=()=>{S.set.scholar=false;save('meta',S.set);close();tab=pt;render()}}
 function reset(){sheet('Erase All Data',`<p class="sub" style="margin:0 0 12px">This deletes everything.</p><div class="fl"><label>Type RESET<input id="rs"></label></div>`,async()=>{if(v('rs').trim()!=='RESET')return toast('Type RESET to confirm');await DB.clear();await seed();close();tab='home';render();toast('All data erased')},'Erase')}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,k=el.dataset.k,id=el.dataset.id;
- if(a==='close')close();else if(a==='gear'){if(tab==='more')tab=bt;else{bt=tab;tab='more'}render();scrollTo(0,0)}else if(a==='tab'){if(k==='scholar'&&!S.set.scholar){if(S.set.scholar===false)return toast('Turn ON scholar');pt=tab;tab=k;render();schAsk();return}tab=k;render();scrollTo(0,0)}else if(a==='add')addSheet(k,el.dataset.g);
+ if(a==='close')close();else if(a==='gear'){if(tab==='more')tab=bt;else{bt=tab;tab='more'}render();document.body.scrollTop=0}else if(a==='tab'){if(k==='scholar'&&!S.set.scholar){if(S.set.scholar===false)return toast('Scholar is for scholars only');pt=tab;tab=k;render();schAsk();return}tab=k;render();document.body.scrollTop=0}else if(a==='add')addSheet(k,el.dataset.g);
  else if(a==='tx')txSheet(id);else if(a==='acc')accSheet(id);else if(a==='addacc')accAdd();else if(a==='day'){bd=k;render()}else if(a==='wk'){bd=addD(bd,+k);render()}
  else if(a==='setbud')budSheet();else if(a==='delbud'){const bb=S.budgets.find(x=>x.id===bd);if(bb&&!canEdit(bb.ts))return toast('Locked after 1 month');if(S.set.plan){S.set.skip=(S.set.skip||[]).concat(bd);save('meta',S.set)}drop('budgets',bd);render();toast('Budget deleted')}
  else if(a==='theme'){S.set.theme=k;save('meta',S.set);theme();render()}
