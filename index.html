@@ -71,6 +71,10 @@ html{height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .fl input,.fl select,.fl textarea{font-size:16px}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+.mb{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:20px;text-align:center}
+.mb::before{content:"";display:block;height:0}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}
 @keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes fi{from{opacity:0}}
